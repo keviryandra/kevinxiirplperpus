@@ -10,19 +10,47 @@
         </a>
 
         <!-- RIGHT : AREA USER -->
-        <div class="ml-auto d-flex align-items-center"> <!-- ml-auto = posisi ke kanan -->
+        <!-- INFO USER LOGIN -->
+<!-- ===== AREA USER LOGIN DI UJUNG KANAN NAVBAR ===== -->
+<div class="user-area dropdown"> <!-- container user + dropdown -->
 
-            <!-- INFO USER LOGIN -->
-            <div class="user-box mr-3"> <!-- box user -->
-                <i class="fas fa-user-circle"></i> <!-- icon user -->
-                
-                <span class="ml-2 text-capitalize">
-                    <?= $this->session->userdata('role'); ?> 
-                    <!-- menampilkan role user dari session (admin / petugas dll) -->
-                </span>
-            </div>
+    <!-- TOMBOL USER YANG BISA DI KLIK -->
+    <a class="user-trigger"
+       href="#"
+       role="button"
+       data-toggle="dropdown"> <!-- memicu dropdown -->
 
+        <!-- ICON USER -->
+        <div class="user-avatar">
+            <i class="fas fa-user"></i>
         </div>
+
+        <!-- TEXT ROLE USER -->
+        <span class="user-role text-capitalize">
+            <?= $this->session->userdata('role'); ?> 
+            <!-- menampilkan role user dari session -->
+        </span>
+
+        <!-- ICON PANAH DROPDOWN -->
+        <i class="fas fa-chevron-down user-arrow"></i>
+
+    </a>
+
+    <!-- ===== MENU DROPDOWN USER ===== -->
+    <div class="dropdown-menu dropdown-menu-right user-menu">
+
+        <!-- ITEM LOGOUT -->
+        <a class="dropdown-item logout-item"
+           href="<?= site_url('logout-sistem') ?>">
+
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
 
     </nav>
 

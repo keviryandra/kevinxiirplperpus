@@ -66,101 +66,112 @@
     </div> <!-- Penutup container -->
 </section> <!-- Penutup section content -->
 
-<style> <!-- Mulai CSS styling -->
+<style> <!-- Mulai CSS styling dashboard modern baru -->
 
-/* ===== BODY BACKGROUND DARK ===== */
-body { /* Styling body halaman */
-    background: radial-gradient(circle at top left,#0f172a,#020617); /* Background gradasi gelap */
-    color: #e2e8f0; /* Warna teks default */
-}
-
-/* ===== HERO BOX ===== */
-.hero-box { /* Styling box header */
-    background: linear-gradient(135deg,#2563eb,#1e40af); /* Background gradasi biru */
-    padding: 40px; /* Padding dalam box */
-    border-radius: 20px; /* Membuat sudut melengkung */
-    color: white; /* Warna teks putih */
-    position: relative; /* Posisi relatif untuk elemen dalamnya */
-    overflow: hidden; /* Menyembunyikan overflow */
-    box-shadow: 0 20px 40px rgba(0,0,0,.4); /* Bayangan box */
+/* ===== BACKGROUND HALAMAN SISTEM ===== */
+body { /* Mengatur background halaman agar terlihat bersih */
+    background:#f1f5f9 !important; /* Background abu terang */
+    color:#0f172a !important; /* Warna teks utama */
 }
 
-.hero-icon { /* Styling icon hero */
-    font-size: 90px; /* Ukuran icon besar */
-    opacity: .15; /* Transparansi icon */
+/* ===== HERO BOX HEADER DASHBOARD ===== */
+.hero-box { /* Mengatur box sambutan dashboard */
+    background:white !important; /* Background putih */
+    border-radius:18px !important; /* Sudut membulat */
+    padding:35px !important; /* Jarak dalam box */
+    border-left:6px solid #3b82f6 !important; /* Garis aksen biru di kiri */
+    box-shadow:0 10px 25px rgba(0,0,0,.08) !important; /* Bayangan halus */
 }
 
-.role-text { /* Styling teks role */
-    color: #fde047; /* Warna kuning */
-    font-weight: 700; /* Tebal */
+/* ===== ICON HERO ===== */
+.hero-icon { /* Icon dekorasi header */
+    font-size:70px !important; /* Ukuran icon */
+    color:#3b82f6 !important; /* Warna icon */
+    opacity:.15 !important; /* Transparansi */
 }
 
-/* ===== MENU LINK ===== */
-.menu-link { /* Styling link menu */
-    text-decoration: none !important; /* Menghilangkan garis bawah link */
+/* ===== TEKS ROLE USER ===== */
+.role-text { /* Menyorot teks role user */
+    color:#2563eb !important; /* Warna biru */
+    font-weight:700 !important; /* Tebal */
 }
 
-/* ===== GLASS CARD ===== */
-.glass-card { /* Styling card menu */
-    background: rgba(255,255,255,.05); /* Background transparan */
-    backdrop-filter: blur(12px); /* Efek blur glass */
-    border-radius: 20px; /* Sudut card */
-    padding: 30px; /* Padding dalam card */
-    height: 100%; /* Tinggi penuh */
-    transition: .4s ease; /* Animasi transisi */
-    border: 1px solid rgba(255,255,255,.08); /* Border transparan */
-    box-shadow: 0 15px 30px rgba(0,0,0,.3); /* Bayangan card */
+/* ===== LINK MENU ===== */
+.menu-link { /* Menghilangkan garis bawah link */
+    text-decoration:none !important;
 }
 
-.glass-card:hover { /* Efek hover card */
-    transform: translateY(-12px); /* Card naik saat hover */
-    box-shadow: 0 25px 50px rgba(37,99,235,.4); /* Bayangan lebih kuat */
-    border-color: rgba(37,99,235,.4); /* Border berubah warna */
+/* ===== CARD MENU MODEL BARU ===== */
+.glass-card { /* Mengatur card menu dashboard */
+    display:flex !important; /* Flexbox */
+    align-items:center !important; /* Tengah vertikal */
+    gap:20px !important; /* Jarak icon dan teks */
+    background:white !important; /* Background putih */
+    border-radius:18px !important; /* Sudut membulat */
+    padding:25px !important; /* Padding */
+    height:100% !important;
+    transition:.35s !important; /* Animasi hover */
+    border:1px solid #e2e8f0 !important; /* Border tipis */
 }
 
-/* ===== ICON STYLE ===== */
-.menu-icon { /* Styling icon menu */
-    width: 75px; /* Lebar icon box */
-    height: 75px; /* Tinggi icon box */
-    border-radius: 18px; /* Sudut icon */
-    display: flex; /* Flexbox */
-    align-items: center; /* Tengah vertikal */
-    justify-content: center; /* Tengah horizontal */
-    font-size: 28px; /* Ukuran icon */
-    color: white; /* Warna icon */
-    margin-bottom: 20px; /* Jarak bawah */
+/* ===== HOVER CARD ===== */
+.glass-card:hover { /* Efek saat card disentuh */
+    transform:translateY(-6px) !important; /* Card naik */
+    box-shadow:0 15px 35px rgba(0,0,0,.12) !important; /* Bayangan lebih kuat */
 }
 
-/* COLOR VARIANTS */
-.bg-blue { /* Background biru */
-    background: linear-gradient(135deg,#3b82f6,#2563eb);
-}
-.bg-green { /* Background hijau */
-    background: linear-gradient(135deg,#22c55e,#16a34a);
-}
-.bg-red { /* Background merah */
-    background: linear-gradient(135deg,#ef4444,#dc2626);
-}
-
-/* TEXT */
-.glass-card h5 { /* Styling judul card */
-    font-weight: 600; /* Tebal */
-    margin-bottom: 10px; /* Jarak bawah */
+/* ===== ICON MENU ===== */
+.menu-icon { /* Container icon menu */
+    width:65px !important;
+    height:65px !important;
+    border-radius:14px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    font-size:24px !important;
+    color:white !important;
+    flex-shrink:0 !important;
 }
 
-.glass-card p { /* Styling deskripsi card */
-    font-size: 14px; /* Ukuran teks */
-    opacity: .7; /* Transparansi teks */
+/* ===== WARNA ICON MENU ===== */
+.bg-blue { /* Icon anggota */
+    background:linear-gradient(135deg,#3b82f6,#2563eb) !important;
 }
 
-/* RESPONSIVE */
-@media(max-width:768px){ /* CSS untuk layar kecil */
-    .hero-box{ /* Hero box */
-        text-align:center; /* Teks tengah */
+.bg-green { /* Icon buku */
+    background:linear-gradient(135deg,#22c55e,#15803d) !important;
+}
+
+.bg-red { /* Icon transaksi */
+    background:linear-gradient(135deg,#ef4444,#b91c1c) !important;
+}
+
+/* ===== JUDUL MENU ===== */
+.glass-card h5 { /* Styling judul menu */
+    margin:0 !important;
+    font-weight:600 !important;
+    font-size:17px !important;
+}
+
+/* ===== DESKRIPSI MENU ===== */
+.glass-card p { /* Styling deskripsi menu */
+    margin:3px 0 0 0 !important;
+    font-size:14px !important;
+    color:#64748b !important;
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media(max-width:768px){ /* Tampilan mobile */
+    
+    .glass-card { /* Card menu */
+        flex-direction:column !important; /* Icon di atas */
+        text-align:center !important; /* Teks tengah */
     }
-    .hero-icon{ /* Icon hero */
-        display:none; /* Icon disembunyikan di mobile */
+
+    .hero-icon { /* Icon hero */
+        display:none !important; /* Disembunyikan */
     }
+
 }
 
 </style> <!-- Penutup CSS -->

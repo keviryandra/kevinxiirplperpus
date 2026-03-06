@@ -32,11 +32,6 @@ CREATE TABLE `anggota` (
 
 /*Data for the table `anggota` */
 
-insert  into `anggota`(`id`,`user_id`,`nis`,`kelas`,`alamat`,`status`) values 
-(3,6,'23212342122','XII RPL','KOTWIS ADA','aktif'),
-(4,7,'231313131444','XII RPL','ADA','aktif'),
-(6,9,'2313131314443','xiiii','da','aktif');
-
 /*Table structure for table `buku` */
 
 DROP TABLE IF EXISTS `buku`;
@@ -54,9 +49,6 @@ CREATE TABLE `buku` (
 
 /*Data for the table `buku` */
 
-insert  into `buku`(`id`,`kode_buku`,`judul`,`pengarang`,`penerbit`,`tahun`,`stok`) values 
-(4,'BK-001','ADALAH POKOKNYAA','YOEL','KEVINNN',2026,999999);
-
 /*Table structure for table `peminjaman` */
 
 DROP TABLE IF EXISTS `peminjaman`;
@@ -72,13 +64,6 @@ CREATE TABLE `peminjaman` (
 
 /*Data for the table `peminjaman` */
 
-insert  into `peminjaman`(`id`,`anggota_id`,`tgl_pinjam`,`tgl_kembali`,`status`) values 
-(6,3,'2026-03-05','2026-03-06','dikembalikan'),
-(5,4,'2026-03-04','2026-03-06','dikembalikan'),
-(4,2,'2026-03-04','2026-03-06','dikembalikan'),
-(7,3,'2026-03-05','2026-04-05','dikembalikan'),
-(8,4,'2026-03-05','2026-03-06','dikembalikan');
-
 /*Table structure for table `peminjaman_detail` */
 
 DROP TABLE IF EXISTS `peminjaman_detail`;
@@ -93,13 +78,6 @@ CREATE TABLE `peminjaman_detail` (
 
 /*Data for the table `peminjaman_detail` */
 
-insert  into `peminjaman_detail`(`id`,`peminjaman_id`,`buku_id`,`qty`) values 
-(6,6,4,40),
-(5,5,4,1),
-(4,4,3,1),
-(7,7,4,2),
-(8,8,4,1);
-
 /*Table structure for table `pengembalian` */
 
 DROP TABLE IF EXISTS `pengembalian`;
@@ -113,17 +91,6 @@ CREATE TABLE `pengembalian` (
 ) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=latin1 COLLATE=latin1_general_ci;
 
 /*Data for the table `pengembalian` */
-
-insert  into `pengembalian`(`id`,`peminjaman_id`,`tgl_pengembalian`,`denda`) values 
-(1,1,'2026-02-27',0),
-(2,2,'2026-02-28',5000),
-(3,3,'2026-02-28',0),
-(4,2,'2026-03-04',25000),
-(5,4,'2026-03-20',0),
-(6,5,'2500-03-30',0),
-(7,6,'2026-03-30',0),
-(8,7,'2026-04-30',0),
-(9,8,'2026-03-07',0);
 
 /*Table structure for table `users` */
 
@@ -142,10 +109,7 @@ CREATE TABLE `users` (
 /*Data for the table `users` */
 
 insert  into `users`(`id`,`nama`,`username`,`password`,`role`,`created_at`) values 
-(3,'admin','admin','$2y$10$Y61F9p5II642ALu/uOK/ou27SrmAEkh61vuFQikBLOOZLe/Q/Htka','admin',NULL),
-(7,'KEVIN CURUT','vin','$2y$10$6pDNtjqBAGL8TRiBkFQs3eJBWbOqSHTX6dAUVYWbAaI8Gz5udkAiS','siswa',NULL),
-(6,'KENZOO','kenzo','$2y$10$dBRJw5k1sPdTtngVdIeh5.g8yj8K8eXrw5isIohDP9A0zQzPA6SXu','siswa',NULL),
-(9,'ada','ada','$2y$10$c//WzNjg2zphZgT32ELL/.TFporGw0KWS8eSRg9QmBT/iPamb1XBW','siswa',NULL);
+(3,'admin','admin','$2y$10$Y61F9p5II642ALu/uOK/ou27SrmAEkh61vuFQikBLOOZLe/Q/Htka','admin',NULL);
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;

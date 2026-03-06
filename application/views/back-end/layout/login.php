@@ -1,188 +1,268 @@
-<!DOCTYPE html> <!-- mendefinisikan tipe dokumen HTML5 -->
-<html lang="id"> <!-- bahasa halaman adalah Indonesia -->
+<!DOCTYPE html>
+<html lang="id">
 
 <head>
-    <meta charset="utf-8"> <!-- encoding karakter supaya tidak rusak -->
-    <title>Login | Sistem Perpustakaan</title> <!-- judul halaman di tab browser -->
-    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- supaya responsive di HP -->
+<meta charset="utf-8">
+<title>Login | Sistem Perpustakaan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>"> <!-- memanggil CSS bootstrap -->
-    <link rel="stylesheet" href="<?= base_url('assets/vendor/fontawesome/css/all.min.css') ?>"> <!-- memanggil icon fontawesome -->
+<link rel="stylesheet" href="<?= base_url('assets/vendor/bootstrap/css/bootstrap.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/vendor/fontawesome/css/all.min.css') ?>">
 
-    <style>
+<style>
 
-        body{
-            margin:0; /* menghilangkan margin default browser */
-            height:100vh; /* tinggi halaman penuh */
-            font-family: 'Poppins', sans-serif; /* font halaman */
-            background: linear-gradient(120deg,#1e3c72,#2a5298); /* background gradasi biru */
-            display:flex; /* memakai flexbox */
-            align-items:center; /* posisi vertikal tengah */
-            justify-content:center; /* posisi horizontal tengah */
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
 
-        .login-wrapper{
-            width:900px; /* lebar card login */
-            height:520px; /* tinggi card login */
-            display:flex; /* supaya kiri kanan sejajar */
-            border-radius:25px; /* sudut membulat */
-            overflow:hidden; /* menyembunyikan elemen keluar */
-            box-shadow:0 30px 80px rgba(0,0,0,0.4); /* bayangan card */
-        }
+/* BACKGROUND */
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
 
-        /* BAGIAN KIRI */
-        .login-left{
-            width:50%; /* setengah dari card */
-            background:linear-gradient(135deg,#667eea,#764ba2); /* background gradasi */
-            color:white; /* warna teks putih */
-            padding:50px; /* jarak isi */
-            display:flex; /* flexbox */
-            flex-direction:column; /* isi ke bawah */
-            justify-content:center; /* isi tengah vertikal */
-        }
+/* WRAPPER */
+.login-container{
+width:950px;
+height:550px;
+display:flex;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 40px 80px rgba(0,0,0,0.5);
+}
 
-        .login-left h2{
-            font-weight:700; /* teks tebal */
-            margin-bottom:15px; /* jarak bawah */
-        }
+/* PANEL KIRI */
+.left-panel{
+width:55%;
+background:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f');
+background-size:cover;
+background-position:center;
+position:relative;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px;
+}
 
-        .login-left p{
-            opacity:0.9; /* sedikit transparan */
-        }
+/* overlay */
+.left-panel::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.55);
+top:0;
+left:0;
+}
 
-        .login-left i{
-            font-size:80px; /* ukuran icon besar */
-            margin-bottom:20px; /* jarak bawah icon */
-        }
+/* isi panel kiri */
+.left-content{
+position:relative;
+z-index:2;
+}
 
-        /* BAGIAN KANAN */
-        .login-right{
-            width:50%; /* setengah card */
-            background:rgba(255,255,255,0.95); /* putih transparan */
-            padding:50px; /* jarak isi */
-            display:flex; /* flexbox */
-            flex-direction:column; /* isi ke bawah */
-            justify-content:center; /* isi tengah vertikal */
-        }
+.left-content i{
+font-size:70px;
+margin-bottom:20px;
+}
 
-        .form-control{
-            height:48px; /* tinggi input */
-            border-radius:12px; /* sudut bulat */
-        }
+.left-content h2{
+font-weight:700;
+margin-bottom:10px;
+}
 
-        .form-control:focus{
-            box-shadow:0 0 0 3px rgba(118,75,162,0.2); /* efek glow saat klik */
-            border-color:#764ba2; /* warna border saat aktif */
-        }
+.left-content p{
+opacity:0.85;
+}
 
-        .btn-login{
-            height:48px; /* tinggi tombol */
-            border-radius:12px; /* sudut bulat */
-            background:linear-gradient(135deg,#667eea,#764ba2); /* warna tombol */
-            border:none; /* hilangkan border */
-            color:white; /* teks putih */
-            font-weight:600; /* teks agak tebal */
-            transition:0.3s; /* animasi halus */
-        }
+/* PANEL KANAN */
+.right-panel{
+width:45%;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+padding:50px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+color:white;
+}
 
-        .btn-login:hover{
-            transform:translateY(-2px); /* tombol naik sedikit */
-            box-shadow:0 10px 25px rgba(118,75,162,0.4); /* bayangan saat hover */
-        }
+/* TITLE */
+.login-title{
+text-align:center;
+font-weight:700;
+margin-bottom:30px;
+}
 
-        .register-link{
-            margin-top:15px; /* jarak atas */
-            font-size:14px; /* ukuran teks kecil */
-        }
+/* INPUT STYLE */
+.form-control{
+height:50px;
+border-radius:12px;
+border:none;
+background:rgba(255,255,255,0.15);
+color:white;
+}
 
-        .register-link a{
-            color:#764ba2; /* warna link */
-            font-weight:600; /* teks tebal */
-            text-decoration:none; /* hilangkan garis bawah */
-        }
+.form-control::placeholder{
+color:#ddd;
+}
 
-        /* RESPONSIVE UNTUK HP */
-        @media(max-width:900px){
-            .login-wrapper{
-                flex-direction:column; /* card jadi atas bawah */
-                width:95%; /* hampir full layar */
-                height:auto; /* tinggi menyesuaikan */
-            }
-            .login-left{
-                display:none; /* panel kiri disembunyikan di HP */
-            }
-            .login-right{
-                width:100%; /* panel kanan full */
-            }
-        }
+.form-control:focus{
+background:rgba(255,255,255,0.2);
+box-shadow:none;
+}
 
-    </style>
+/* PASSWORD ICON */
+.input-group-text{
+background:rgba(255,255,255,0.2);
+border:none;
+color:white;
+cursor:pointer;
+}
+
+/* BUTTON LOGIN */
+.btn-login{
+height:50px;
+border-radius:12px;
+background:linear-gradient(135deg,#ff9966,#ff5e62);
+border:none;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn-login:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* REGISTER */
+.register{
+text-align:center;
+margin-top:15px;
+font-size:14px;
+}
+
+.register a{
+color:#ff9966;
+text-decoration:none;
+font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+.login-container{
+flex-direction:column;
+height:auto;
+width:95%;
+}
+
+.left-panel{
+display:none;
+}
+
+.right-panel{
+width:100%;
+}
+
+}
+
+</style>
 </head>
 
 <body>
 
-<div class="login-wrapper"> <!-- card utama login -->
+<div class="login-container">
 
-    <!-- PANEL KIRI -->
-    <div class="login-left"> <!-- bagian kiri card -->
-        <i class="fas fa-book-reader"></i> <!-- icon perpustakaan -->
-        <h2>Sistem Perpustakaan</h2> <!-- judul sistem -->
-        <p>Kelola buku, anggota, dan peminjaman dengan sistem modern & efisien.</p> <!-- deskripsi -->
-    </div>
+<!-- PANEL KIRI -->
+<div class="left-panel">
 
-    <!-- PANEL KANAN -->
-    <div class="login-right"> <!-- bagian form login -->
+<div class="left-content">
 
-        <h4 class="mb-4 text-center fw-bold">Login Akun</h4> <!-- judul login -->
+<i class="fas fa-book"></i>
 
-        <form action="<?= site_url('auth_login/login') ?>" method="post"> <!-- form login kirim ke controller -->
+<h2>Sistem Perpustakaan</h2>
 
-            <div class="mb-3"> <!-- jarak bawah -->
-                <label>Username</label> <!-- label input -->
-                <input type="text" name="username" class="form-control" placeholder="Masukkan username" required> <!-- input username -->
-            </div>
-
-            <div class="mb-3"> <!-- jarak bawah -->
-                <label>Password</label> <!-- label password -->
-                <div class="input-group"> <!-- group input + icon -->
-                    <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan password" required> <!-- input password -->
-                    
-                    <span class="input-group-text" id="togglePw" style="cursor:pointer;"> <!-- tombol show password -->
-                        <i class="fa fa-eye"></i> <!-- icon mata -->
-                    </span>
-                </div>
-            </div>
-
-            <button type="submit" class="btn btn-login w-100"> <!-- tombol login -->
-                <i class="fas fa-sign-in-alt"></i> Masuk <!-- icon + teks -->
-            </button>
-
-            <div class="register-link text-center"> <!-- link daftar -->
-                Belum punya akun?
-                <a href="<?= site_url('registrasi-anggota') ?>">Daftar sekarang</a> <!-- link halaman registrasi -->
-            </div>
-
-        </form>
-
-    </div>
+<p>
+Kelola buku, anggota, dan peminjaman dengan sistem digital yang cepat dan modern.
+</p>
 
 </div>
 
+</div>
+
+
+<!-- PANEL KANAN -->
+<div class="right-panel">
+
+<h3 class="login-title">Login Akun</h3>
+
+<form action="<?= site_url('auth_login/login') ?>" method="post">
+
+<div class="mb-3">
+
+<input type="text" name="username" class="form-control" placeholder="Username" required>
+
+</div>
+
+
+<div class="mb-3">
+
+<div class="input-group">
+
+<input type="password" id="password" name="password" class="form-control" placeholder="Password" required>
+
+<span class="input-group-text" id="togglePw">
+
+<i class="fa fa-eye"></i>
+
+</span>
+
+</div>
+
+</div>
+
+<button type="submit" class="btn btn-login w-100">
+
+<i class="fas fa-sign-in-alt"></i> Login
+
+</button>
+
+<div class="register">
+
+Belum punya akun?  
+<a href="<?= site_url('registrasi-anggota') ?>">Daftar sekarang</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
 <script>
 
-    // mengambil tombol show password
-    document.getElementById('togglePw').addEventListener('click', function(){
+/* SHOW PASSWORD */
 
-        // mengambil input password
-        const password = document.getElementById('password');
+document.getElementById("togglePw").addEventListener("click",function(){
 
-        // jika tipe password maka ubah jadi text, jika text jadi password
-        password.type = password.type === 'password' ? 'text' : 'password';
+const pw=document.getElementById("password");
 
-        // mengganti icon mata
-        this.querySelector('i').classList.toggle('fa-eye-slash');
+pw.type=pw.type==="password"?"text":"password";
 
-    });
+this.querySelector("i").classList.toggle("fa-eye-slash");
+
+});
 
 </script>
 

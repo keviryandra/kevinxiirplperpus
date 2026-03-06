@@ -5,143 +5,228 @@ $current = uri_string(); // Mengambil URL halaman yang sedang dibuka
 
 <style>
 
-/* ===== SIDEBAR UTAMA ===== */
-.nav-left-sidebar {
-    width: 260px; /* Lebar sidebar */
-    min-height: 100vh; /* Tinggi minimal 100% layar */
-    background: linear-gradient(180deg, #020617, #0f172a); /* Background gradasi gelap */
-    color: #fff; /* Warna teks putih */
-    position: fixed; /* Sidebar tetap di kiri saat scroll */
-    box-shadow: 8px 0 30px rgba(0,0,0,.4); /* Bayangan sidebar */
-    transition: all .3s ease; /* Animasi transisi */
+/* ===== CONTAINER SIDEBAR MODERN (MODEL BARU VERTICAL BAR STYLE) ===== */
+.nav-left-sidebar{
+    width:240px; /* Lebar sidebar lebih ramping */
+    min-height:100vh; /* Tinggi mengikuti layar */
+    background:#020617; /* Background hitam pekat modern */
+    color:#e5e7eb; /* Warna teks utama */
+    position:fixed; /* Sidebar tetap */
+    left:0;
+    top:0;
+
+    /* efek depth supaya tidak flat */
+    box-shadow:8px 0 30px rgba(0,0,0,.5);
+
+    /* animasi */
+    transition:.3s ease;
 }
 
-/* ===== HEADER SIDEBAR ===== */
-.sidebar-header {
-    padding: 25px 20px; /* Jarak dalam */
-    text-align: center; /* Teks di tengah */
-    border-bottom: 1px solid rgba(255,255,255,.08); /* Garis pemisah bawah */
+/* ===== BAGIAN HEADER SIDEBAR ===== */
+.sidebar-header{
+    padding:24px 18px;
+    text-align:left; /* sekarang rata kiri */
+
+    /* garis pemisah lembut */
+    border-bottom:1px solid rgba(255,255,255,.05);
 }
 
-/* ===== BOX LOGO ===== */
-.logo-box {
-    width: 60px; /* Lebar logo */
-    height: 60px; /* Tinggi logo */
-    margin: 0 auto 10px; /* Tengah horizontal */
-    border-radius: 18px; /* Sudut membulat */
-    background: linear-gradient(135deg, #3b82f6, #1e40af); /* Background gradasi biru */
-    display: flex; /* Flexbox */
-    align-items: center; /* Tengah vertikal */
-    justify-content: center; /* Tengah horizontal */
-    font-size: 26px; /* Ukuran icon */
-    box-shadow: 0 10px 25px rgba(59,130,246,.4); /* Bayangan */
+/* ===== ICON / LOGO SISTEM ===== */
+.logo-box{
+    width:42px;
+    height:42px;
+
+    /* bentuk kotak rounded */
+    border-radius:10px;
+
+    /* warna gradient modern */
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+
+    /* glow halus */
+    box-shadow:0 0 15px rgba(79,70,229,.5);
+
+    margin-bottom:10px;
 }
 
-/* Judul sistem */
-.sidebar-header h5 {
-    margin: 0;
-    font-weight: 600; /* Tebal */
+/* ===== JUDUL APLIKASI ===== */
+.sidebar-header h5{
+    margin:0;
+    font-size:14px;
+    font-weight:700;
 }
 
-/* Role user */
-.sidebar-header small {
-    font-size: 12px; /* Ukuran kecil */
-    color: #94a3b8; /* Warna abu */
+/* ===== INFORMASI ROLE USER ===== */
+.sidebar-header small{
+    font-size:11px;
+    color:#94a3b8;
 }
 
-/* Container menu */
-.menu-list {
-    padding-top: 10px; /* Jarak atas */
+/* ===== CONTAINER MENU SIDEBAR ===== */
+.menu-list{
+    padding-top:15px;
 }
 
-/* Link menu sidebar */
-.nav-link {
-    color: #cbd5e1; /* Warna teks */
-    padding: 12px 20px; /* Jarak dalam */
-    margin: 4px 12px; /* Jarak luar */
-    border-radius: 12px; /* Sudut membulat */
-    font-size: 14px; /* Ukuran teks */
-    display: flex; /* Flexbox */
-    align-items: center; /* Tengah vertikal */
-    transition: all .3s ease; /* Animasi */
+/* ===== LINK MENU SIDEBAR (MODEL LIST SIMPLE) ===== */
+.nav-link{
+
+    color:#cbd5f5;
+
+    padding:12px 16px;
+
+    margin:4px 10px;
+
+    border-radius:8px;
+
+    font-size:14px;
+
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    position:relative;
+
+    transition:.25s;
 }
 
-/* Icon menu */
-.nav-link i {
-    width: 22px; /* Lebar icon */
+/* ===== ICON MENU ===== */
+.nav-link i{
+    width:20px;
+    text-align:center;
+    font-size:15px;
 }
 
-/* Hover menu */
-.nav-link:hover {
-    background: linear-gradient(135deg, #2563eb, #1e40af); /* Background biru */
-    color: #fff; /* Teks putih */
-    transform: translateX(5px); /* Geser ke kanan */
+/* ===== EFEK HOVER MENU (GLOW HALUS) ===== */
+.nav-link:hover{
+
+    background:rgba(255,255,255,.05);
+
+    color:#fff;
+
+    /* efek glow hover */
+    box-shadow:0 0 10px rgba(99,102,241,.2);
 }
 
-/* Menu aktif */
-.nav-link.active {
-    background: linear-gradient(135deg, #3b82f6, #1e40af); /* Background aktif */
-    color: #fff; /* Teks putih */
-    box-shadow: inset 4px 0 0 #60a5fa; /* Garis kiri aktif */
+/* ===== MENU AKTIF (MODEL BAR KIRI) ===== */
+.nav-link.active{
+
+    color:#fff;
+
+    background:rgba(99,102,241,.15);
+
+    /* indikator garis kiri */
+    border-left:3px solid #6366f1;
+
+    padding-left:13px;
 }
 
-/* Submenu */
-.submenu {
-    padding-left: 10px; /* Geser submenu */
+/* ===== CONTAINER SUBMENU ===== */
+.submenu{
+    padding-left:12px;
 }
 
-/* Ukuran submenu */
-.submenu .nav-link {
-    font-size: 13px;
+/* ===== STYLE LINK SUBMENU ===== */
+.submenu .nav-link{
+
+    font-size:13px;
+
+    padding:9px 16px;
+
+    color:#a5b4fc;
 }
 
-/* Icon panah dropdown */
-.dropdown-arrow {
-    margin-left: auto; /* Posisi paling kanan */
-    transition: transform .3s ease; /* Animasi rotasi */
+/* ===== HOVER SUBMENU ===== */
+.submenu .nav-link:hover{
+    background:rgba(99,102,241,.08);
 }
 
-/* Rotasi panah saat dropdown terbuka */
-.nav-link[aria-expanded="true"] .dropdown-arrow {
-    transform: rotate(90deg);
+/* ===== ICON PANAH DROPDOWN ===== */
+.dropdown-arrow{
+    margin-left:auto;
+
+    font-size:11px;
+
+    opacity:.7;
+
+    transition:transform .3s;
 }
 
-/* Divider menu */
-.nav-divider {
-    padding: 12px 20px;
-    font-size: 11px;
-    color: #94a3b8;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+/* ===== ROTASI PANAH SAAT MENU TERBUKA ===== */
+.nav-link[aria-expanded="true"] .dropdown-arrow{
+    transform:rotate(90deg);
 }
 
-/* ===== MODAL LOGOUT ===== */
-.logout-modal {
-    border-radius: 20px; /* Sudut modal */
-    border: none;
+/* ===== PEMISAH MENU SIDEBAR ===== */
+.nav-divider{
+    padding:14px 18px;
+
+    font-size:10px;
+
+    color:#64748b;
+
+    text-transform:uppercase;
+
+    letter-spacing:1.5px;
 }
 
-/* Icon logout */
-.logout-icon {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%; /* Bentuk lingkaran */
-    background: linear-gradient(135deg, #dc2626, #991b1b); /* Warna merah */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    color: #fff;
-    font-size: 28px;
+/* ===== STYLE MODAL KONFIRMASI LOGOUT ===== */
+.logout-modal{
+    border-radius:16px;
+    border:none;
+
+    /* shadow lebih elegan */
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
 }
 
-/* Tombol logout */
-.btn-logout {
-    background: linear-gradient(135deg, #dc2626, #991b1b);
-    border: none;
-    color: #fff;
-    border-radius: 12px;
-    padding: 10px 22px;
+/* ===== ICON DI DALAM MODAL LOGOUT ===== */
+.logout-icon{
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#ef4444,#b91c1c);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto;
+
+    color:#fff;
+
+    font-size:26px;
+}
+
+/* ===== TOMBOL KONFIRMASI LOGOUT ===== */
+.btn-logout{
+
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+
+    border:none;
+
+    color:#fff;
+
+    border-radius:8px;
+
+    padding:10px 22px;
+
+    transition:.25s;
+}
+
+/* ===== HOVER TOMBOL LOGOUT ===== */
+.btn-logout:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 8px 20px rgba(239,68,68,.45);
 }
 
 </style>
@@ -193,7 +278,7 @@ $current = uri_string(); // Mengambil URL halaman yang sedang dibuka
 
                     <span>Master Data</span>
 
-                    <i class="fas fa-chevron-right dropdown-arrow"></i> <!-- Icon panah -->
+                    <i class="fas fa-dropdown-arrow"></i> <!-- Icon panah -->
 
                 </a>
 
@@ -227,7 +312,7 @@ $current = uri_string(); // Mengambil URL halaman yang sedang dibuka
 
                     <span>Transaksi</span>
 
-                    <i class="fas fa-chevron-right dropdown-arrow"></i>
+                    <i class="fas fa-dropdown-arrow"></i>
 
                 </a>
 
